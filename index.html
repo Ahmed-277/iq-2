@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QuizHub - المسابقات</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.9.6/lottie.min.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="page-root">
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">QuizHub</a>
+    <nav class="main-nav">
+      <a id="loginLink" href="login.html">تسجيل دخول</a>
+      <a id="registerLink" href="register.html">إنشاء حساب</a>
+      <a id="profileLink" href="profile.html" style="display:none">ملفي</a>
+      <a id="logoutLink" href="#" style="display:none">خروج</a>
+    </nav>
+    <div class="header-actions">
+      <div style="margin-right:16px;color:var(--muted)" id="userNameDisplay"></div>
+      <div id="challengeBell" class="bell" style="display:none">🔔<span id="challengeDot" class="dot" style="display:none">0</span>
+        <div id="challengeDropdown" class="dropdown"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+  <main>
+    <section class="hero reveal">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>اختبر معلوماتك وتحدى أصدقائك</h1>
+          <p>اختر تخصص وسجل وقتك. كل مجال له تصميم وأنيميشن مختلف ليخلي التجربة ممتعة لكل الأعمار.</p>
+          <div class="hero-actions">
+            <button id="startBtn" class="btn btn-primary">ابدأ التحدي</button>
+            <a class="btn btn-outline" href="game-selection.html">اختيار سريع</a>
+        <a id="findFriendsBtn" class="btn btn-outline" href="search.html" style="display:none">ابحث عن صديق</a>
+          </div>
+        </div>
+        <div class="hero-animation">
+          <div id="animationContainer" class="animation-box" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories reveal">
+      <div class="container">
+        <h2 class="section-title">المجالات</h2>
+        <div id="categoriesGrid" class="grid">
+          <button class="cat-btn active" data-cat="technology">تكنولوجيا</button>
+          <button class="cat-btn" data-cat="sports">رياضة</button>
+          <button class="cat-btn" data-cat="history">التاريخ</button>
+          <button class="cat-btn" data-cat="science">علوم</button>
+          <button class="cat-btn" data-cat="geography">جغرافيا</button>
+          <button class="cat-btn" data-cat="literature">أدب</button>
+          <button class="cat-btn" data-cat="math">رياضيات</button>
+          <button class="cat-btn" data-cat="religion">دين</button>
+          <button class="cat-btn" data-cat="politics">سياسة</button>
+          <button class="cat-btn" data-cat="general">معلومات عامة</button>
+          <button class="cat-btn" data-cat="arts">فنون</button>
+        </div>
+        <div style="margin-top:10px;color:var(--muted)">مرّر على أي مجال لمعاينة ألوانه المتناسقة.</div>
+      </div>
+    </section>
+
+    <section class="features reveal">
+      <div class="container">
+        <h2 class="section-title">أنواع التحديات</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>السرعة</h3>
+            <p>جاوب أكبر عدد من الأسئلة في وقت محدود.</p>
+          </div>
+          <div class="feature-card">
+            <h3>تخمين الشخصيات</h3>
+            <p>تلميحات تدريجية تساعدك تخمن الشخصية.</p>
+          </div>
+          <div class="feature-card">
+            <h3>الجولات</h3>
+            <p>عدة فقرات بمستويات صعوبة متزايدة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="badges reveal">
+      <div class="container">
+        <div class="badges-row">
+          <div class="badge-item">⚡ أداء سريع</div>
+          <div class="badge-item">🎯 أسئلة دقيقة</div>
+          <div class="badge-item">🔒 بيانات آمنة</div>
+          <div class="badge-item">📈 إحصائيات مفصلة</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits reveal">
+      <div class="container">
+        <h2 class="section-title">لماذا QuizHub؟</h2>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="icon">🧠</div>
+            <h3>تنمية المعرفة</h3>
+            <p>محتوى منظم حسب المجالات مع مستويات صعوبة متنوعة لتحدي نفسك.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="icon">🤝</div>
+            <h3>تنافسية ممتعة</h3>
+            <p>تحدى أصدقاءك وتابع ترتيبك في لوحة المتصدرين.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="icon">🎛️</div>
+            <h3>وضعيات مرنة</h3>
+            <p>أنماط لعب تناسبك: سرعة، بدون وقت، تصاعد الصعوبة، وتحديد وقت مخصص.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="icon">📚</div>
+            <h3>تفسيرات بعد الانتهاء</h3>
+            <p>ملخص ذكي يوضح إجاباتك الصحيحة والخاطئة لتتعلم بسرعة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works reveal">
+      <div class="container">
+        <h2 class="section-title">كيف يعمل؟</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <h4>اختر المجال</h4>
+              <p class="muted">تكنولوجيا، رياضة، تاريخ، علوم، والمزيد.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <h4>حدّد الوضع</h4>
+              <p class="muted">اختر نوع التحدي والوقت المناسب لك.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <h4>ابدأ اللعب</h4>
+              <p class="muted">أجب وتعلّم واستمتع بالأنيميشن والتغذية الراجعة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats reveal">
+      <div class="container">
+        <h2 class="section-title">إحصائيات سريعة</h2>
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-value" id="usersCount">-</div>
+            <div class="stat-label">مستخدمين</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="gamesCount">-</div>
+            <div class="stat-label">تحديات منفذة</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="questionsCount">300+</div>
+            <div class="stat-label">أسئلة</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials reveal">
+      <div class="container">
+        <h2 class="section-title">قالوا عن QuizHub</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <p>"تصميم جميل وتجربة ممتعة. حسّنت من معلوماتي في العلوم."</p>
+            <div class="muted">— سارة</div>
+          </div>
+          <div class="feature-card">
+            <p>"الوضع السريع حماسي جدًا، والنتائج التفصيلية مفيدة."</p>
+            <div class="muted">— عمر</div>
+          </div>
+          <div class="feature-card">
+            <p>"تنظيم المجالات واضح، وحبيت تأثيرات الحركة والخبرة العامة."</p>
+            <div class="muted">— ليلى</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq reveal">
+      <div class="container">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>هل أحتاج حساب للعب؟</summary>
+            <div class="faq-body">يمكنك اللعب كضيف، لكن التسجيل يمنحك حفظ النتائج والمنافسة مع الأصدقاء.</div>
+          </details>
+          <details class="faq-item">
+            <summary>هل يمكنني اقتراح أسئلة جديدة؟</summary>
+            <div class="faq-body">نعم، قريبًا سنضيف نموذجًا لإرسال الأسئلة ومراجعتها قبل الإضافة.</div>
+          </details>
+          <details class="faq-item">
+            <summary>كيف يتم تقييم النقاط؟</summary>
+            <div class="faq-body">يعتمد على الصعوبة والسرعة وسلسلة الإجابات الصحيحة المستمرة.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© QuizHub</div>
+      <div>تواصل معنا</divا>
+    </div>
+  </footer>
+</body>
+</html>

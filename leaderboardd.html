@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>لوحة المتصدرين - QuizHub</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="leaderboardd.js" defer></script>
+  <script src="header-init.js" defer></script>
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">QuizHub</a>
+      <nav class="main-nav">
+        <a id="loginLink" href="login.html">تسجيل دخول</a>
+        <a id="registerLink" href="register.html">إنشاء حساب</a>
+        <a id="profileLink" href="profile.html" style="display:none">ملفي</a>
+        <a id="logoutLink" href="#" style="display:none">خروج</a>
+      </nav>
+      <div style="margin-right:16px;color:var(--muted)" id="userNameDisplay"></div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:28px">
+    <h2 class="section-title">لوحة المتصدرين</h2>
+
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+      <label style="color:var(--muted)">المجال:</label>
+      <select id="filterCategory" style="padding:8px;border-radius:8px">
+        <option value="all">الكل</option>
+        <option value="technology">تكنولوجيا</option>
+        <option value="sports">رياضة</option>
+        <option value="history">تاريخ</option>
+        <option value="science">علوم</option>
+        <option value="geography">جغرافيا</option>
+        <option value="literature">أدب</option>
+        <option value="math">رياضيات</option>
+        <option value="religion">دين</option>
+        <option value="politics">سياسة</option>
+        <option value="general">عام</option>
+      </select>
+      <button id="refreshBtn" class="btn btn-outline">تحديث</button>
+    </div>
+
+    <div id="leaders" class="features-grid"></div>
+    <div id="leaderMessage" style="color:var(--muted);margin-top:12px"></div>
+  </main>
+</body>
+</html>

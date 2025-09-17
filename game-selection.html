@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>اختيار التحدي - QuizHub</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.9.6/lottie.min.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="game-selection.js" defer></script>
+  <script src="header-init.js" defer></script>
+
+</head>
+<body>
+ <header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">QuizHub</a>
+    <nav class="main-nav">
+      <a id="loginLink" href="login.html">تسجيل دخول</a>
+      <a id="registerLink" href="register.html">إنشاء حساب</a>
+      <a id="profileLink" href="profile.html" style="display:none">ملفي</a>
+      <a id="logoutLink" href="#" style="display:none">خروج</a>
+    </nav>
+    <div class="header-actions">
+      <div style="margin-right:16px;color:var(--muted)" id="userNameDisplay"></div>
+      <div id="challengeBell" class="bell" style="display:none">🔔<span id="challengeDot" class="dot" style="display:none">0</span>
+        <div id="challengeDropdown" class="dropdown"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+  <main class="container" style="padding-top:36px">
+    <h2 class="section-title">اختر المجال ونوع التحدي</h2>
+
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <div style="flex:1;min-width:300px">
+        <h3 id="catTitle">المجال</h3>
+        <div id="catButtons" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+          <button class="cat-btn" data-cat="technology">تكنولوجيا</button>
+          <button class="cat-btn" data-cat="sports">رياضة</button>
+          <button class="cat-btn" data-cat="history">التاريخ</button>
+          <button class="cat-btn" data-cat="science">علوم</button>
+          <button class="cat-btn" data-cat="geography">جغرافيا</button>
+          <button class="cat-btn" data-cat="literature">أدب</button>
+          <button class="cat-btn" data-cat="math">رياضيات</button>
+          <button class="cat-btn" data-cat="religion">دين</button>
+          <button class="cat-btn" data-cat="politics">سياسة</button>
+          <button class="cat-btn" data-cat="general">معلومات عامة</button>
+          <button class="cat-btn" data-cat="arts">فنون</button>
+        </div>
+
+        <h3 style="margin-top:18px">نوع التحدي</h3>
+        <div class="radio-group" id="modeRadios">
+          <label class="radio-card" data-mode="time_attack">
+            <input type="radio" name="mode" value="time_attack" />
+            <div class="title">اختبار السرعة</div>
+            <div class="desc">جاوب أكبر عدد في وقت محدد.</div>
+          </label>
+          <label class="radio-card" data-mode="no_timer">
+            <input type="radio" name="mode" value="no_timer" />
+            <div class="title">بدون وقت</div>
+            <div class="desc">اختبار مفتوح بدون عدّاد.</div>
+          </label>
+          <label class="radio-card" data-mode="ascending">
+            <input type="radio" name="mode" value="ascending" />
+            <div class="title">تصاعد الصعوبة</div>
+            <div class="desc">من السهل إلى الصعب تدريجيًا.</div>
+          </label>
+          <label class="radio-card" data-mode="custom_time">
+            <input type="radio" name="mode" value="custom_time" />
+            <div class="title">تحديد الوقت</div>
+            <div class="desc">حدّد الوقت بنفسك من الشريط.</div>
+          </label>
+        </div>
+
+        <div id="timeSection" style="margin-top:18px;display:none">
+          <h3>المدة (بالثواني)</h3>
+          <input id="timeRange" type="range" min="15" max="300" step="15" value="60" class="range-control" />
+          <div style="margin-top:6px;color:var(--muted)">الوقت: <span id="timeValue">60</span>s</div>
+        </div>
+
+        <div style="margin-top:18px">
+          <button id="beginGameBtn" class="btn btn-primary">ابدأ اللعبة</button>
+        </div>
+      </div>
+
+      <div style="width:420px;max-width:40%;min-width:260px">
+        <div id="animationBox" class="animation-box" style="height:320px;border-radius:12px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center"></div>
+        <div id="selectionSummary" style="margin-top:12px;color:var(--muted)"></div>
+        <div id="challengeBanner" class="feature-card" style="display:none;margin-top:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700;color:#fff">تحدّي صديق</div>
+              <div id="challengedUser" style="color:var(--muted);margin-top:4px"></div>
+            </div>
+            <button id="editOpponent" class="btn btn-outline">تغيير الصديق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

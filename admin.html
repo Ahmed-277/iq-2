@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin - QuizHub</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="admin.js" defer></script>
+  <script src="header-init.js" defer></script>
+
+</head>
+<body>
+  <header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">QuizHub</a>
+    <nav class="main-nav">
+      <a id="loginLink" href="login.html">تسجيل دخول</a>
+      <a id="registerLink" href="register.html">إنشاء حساب</a>
+      <a id="profileLink" href="profile.html" style="display:none">ملفي</a>
+      <a id="logoutLink" href="#" style="display:none">خروج</a>
+    </nav>
+    <div style="margin-right:16px;color:var(--muted)" id="userNameDisplay"></div>
+  </div>
+</header>
+
+
+  <main class="container" style="padding-top:24px">
+    <div class="feature-card">
+      <h2>أدوات الإدارة</h2>
+      <div id="adminInfo" style="color:var(--muted);margin-bottom:12px">جار التحقق من الصلاحيات...</div>
+
+      <div style="margin-bottom:12px">
+        <button id="btnScan" class="btn btn-primary">فحص مجالات الأسئلة المشتبه فيها</button>
+        <button id="btnLoadAll" class="btn btn-outline">تحميل أسئلة من Firestore (كل الفئات)</button>
+      </div>
+
+      <div id="mismatchReport"></div>
+    </div>
+  </main>
+</body>
+</html>

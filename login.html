@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تسجيل الدخول - QuizHub</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="login.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="header-init.js" defer></script>
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">QuizHub</a>
+      <nav class="main-nav">
+        <a id="loginLink" href="login.html">تسجيل دخول</a>
+        <a id="registerLink" href="register.html">إنشاء حساب</a>
+        <a id="profileLink" href="profile.html" style="display:none">ملفي</a>
+        <a id="logoutLink" href="#" style="display:none">خروج</a>
+      </nav>
+      <div style="margin-right:16px;color:var(--muted)" id="userNameDisplay"></div>
+    </div>
+  </header>
+
+  <main class="container" style="min-height:80vh;display:flex;align-items:center;justify-content:center">
+    <form id="loginForm" class="feature-card" style="max-width:420px;width:100%">
+      <h2 style="margin:0 0 12px">تسجيل الدخول</h2>
+      <label>البريد الإلكتروني</label>
+      <input id="loginEmail" type="email" required />
+      <div id="loginEmailErr" style="min-height:18px;color:#ff6b6b;font-size:13px"></div>
+      <label>كلمة المرور</label>
+      <input id="loginPassword" type="password" required />
+      <div id="loginPasswordErr" style="min-height:18px;color:#ff6b6b;font-size:13px"></div>
+      <button id="loginBtn" class="btn btn-primary" style="width:100%;margin-top:12px">دخول</button>
+      <button id="googleLoginBtn" type="button" class="btn btn-outline" style="width:100%;margin-top:8px">الدخول عبر Google</button>
+      <p style="margin-top:12px">لا تملك حساب؟ <a href="register.html">سجل الآن</a></p>
+      <div id="loginMessage" style="color:#ffdede;margin-top:8px"></div>
+    </form>
+  </main>
+</body>
+</html>
